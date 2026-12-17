@@ -46,15 +46,165 @@
       rel="alternate"
       href="android-app://com.google.android.googlequicksearchbox/https/play.google.com/store/apps/details?id=com.akramu.app"
     />
+    <link rel="preconnect" href="https://play.google.com" />
 
     <!-- Theme -->
     <meta name="theme-color" content="#01875f" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Akramu TV" />
+    <meta
+      http-equiv="Cache-Control"
+      content="no-cache, no-store, must-revalidate"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        color: #202124;
+        background: #fff;
+        font-family: "Google Sans", Roboto, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", Oxygen, Ubuntu, Cantarell, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      .loading-screen {
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #f8f9fa 0%, #e8f5e9 100%);
+      }
+
+      .loading-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+        padding: 2rem;
+        text-align: center;
+      }
+
+      .loading-logo img {
+        width: 72px;
+        height: 72px;
+        border-radius: 18px;
+        box-shadow: 0 4px 20px #0000001f;
+        background: #fff;
+      }
+
+      .loading-brand {
+        margin: 0;
+        color: #202124;
+        font-size: 1.25rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+
+      .loading-spinner {
+        width: 40px;
+        height: 40px;
+        border: 3px solid #e0e0e0;
+        border-top-color: #01875f;
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+      }
+
+      .loading-text {
+        margin: 0;
+        color: #3c4043;
+        font-size: 1.125rem;
+        font-weight: 500;
+      }
+
+      .play-fallback {
+        margin: 0;
+        font-size: 1rem;
+      }
+
+      .play-fallback a {
+        color: #01875f;
+        font-weight: 600;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <div class="loading-screen" role="status" aria-live="polite">
+      <div class="loading-content">
+        <div class="loading-logo">
+          <img
+            src="/logo.svg"
+            alt="Akramu TV"
+            width="72"
+            height="72"
+            decoding="async"
+            fetchpriority="low"
+          />
+        </div>
+        <p class="loading-brand">Akramu TV</p>
+        <div class="loading-spinner" aria-hidden="true"></div>
+        <p class="loading-text">Redirecting to Google Play Store...</p>
+        <p class="play-fallback" id="play-fallback" hidden>
+          <a href="https://play.google.com/store/apps/details?id=com.akramu.app">
+            Open Akramu TV on Google Play
+          </a>
+        </p>
+      </div>
+    </div>
+    <noscript>
+      <meta
+        http-equiv="refresh"
+        content="0;url=https://play.google.com/store/apps/details?id=com.akramu.app"
+      />
+      <p class="play-fallback" style="text-align: center; padding: 2rem">
+        <a href="https://play.google.com/store/apps/details?id=com.akramu.app">
+          Open Akramu TV on Google Play
+        </a>
+      </p>
+    </noscript>
+    <script>
+      (function () {
+        var PLAY_URL =
+          "https://play.google.com/store/apps/details?id=com.akramu.app";
+        // Minimal delay so the branded loading UI can paint before navigation.
+        // No 1s/3s/5s wait — redirect is initiated as soon as practical (~150ms).
+        window.setTimeout(function () {
+          window.location.replace(PLAY_URL);
+        }, 150);
+
+        // If Google Play cannot open, keep the visitor on this page with a direct link.
+        window.setTimeout(function () {
+          if (window.location.hostname.indexOf("play.google.com") !== -1) {
+            return;
+          }
+          var fallback = document.getElementById("play-fallback");
+          if (fallback) {
+            fallback.hidden = false;
+          }
+        }, 2500);
+      })();
+    </script>
   </body>
 </html>

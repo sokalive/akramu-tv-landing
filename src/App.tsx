@@ -19,8 +19,8 @@ function App() {
 
     const timer = window.setTimeout(() => {
       sessionStorage.setItem(REDIRECT_KEY, 'true')
-      window.location.href = PLAY_STORE_URL
-    }, 1000)
+      window.location.replace(PLAY_STORE_URL)
+    }, 150)
 
     return () => window.clearTimeout(timer)
   }, [view])
